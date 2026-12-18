@@ -284,13 +284,19 @@
     }
     ctx.stroke(); ctx.setLineDash([]);
 
+    const Fs = 2 * cfg.osr * cfg.bwHz;
     ctx.fillStyle = '#475569'; ctx.font = '10px JetBrains Mono, monospace';
     const ticks = hasCT ? [0, 0.25, 0.5, 0.75, 1.0, 1.25] : [0, 0.125, 0.25, 0.375, 0.5];
-    for (const tk of ticks) ctx.fillText(tk === 0 ? '0' : tk + ' Fs', xOf(tk) - 12, H - 14);
+    for (const tk of ticks) {
+      const lbl = tk === 0 ? '0' : formatFreq(tk * Fs);
+      ctx.fillText(lbl, xOf(tk) - 16, H - 14);
+    }
     ctx.fillStyle = '#1d4ed8'; ctx.font = '600 11px Inter, sans-serif';
     ctx.fillText('— |NTF(f)|', pad.l + 8, pad.t + 14);
     ctx.fillStyle = '#059669';
-    ctx.fillText('-- |STF(f)|' + (hasCT ? ' (IAAF @ Fs)' : ' (Unity DT)'), pad.l + 90, pad.t + 14);
+    ctx.fillText('-- |STF(f)|' + (hasCT ? ' (IAAF @ Fs)' : ' (Unity DT)'), pad.l + 84, pad.t + 14);
+    ctx.fillStyle = '#d97706'; ctx.font = '700 10px JetBrains Mono, monospace';
+    ctx.fillText(`BW = ${formatFreq(cfg.bwHz)} | Fs = ${formatFreq(Fs)}`, pad.l + 8, pad.t + 29);
   }
 
   function drawPSDChart(cfg, sim, multiMeta = null) {
@@ -298,17 +304,20 @@
     const ctx = cv.getContext('2d');
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
-    const pad = { l: 54, r: 20, t: 20, b: 34 };
+    const pad = { l: 54, r: 24, t: 22, b: 42 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
     const minDB = -160, maxDB = 5;
     const yOf = (db) => pad.t + ph * (1 - (Math.max(minDB, Math.min(maxDB, db)) - minDB) / (maxDB - minDB));
     const nBins = sim.psd.length - 1;
+    const fsHz = multiMeta ? sim.fs : (2 * cfg.osr * cfg.bwHz);
+    const bwHz = multiMeta ? sim.bw : cfg.bwHz;
     const isLog = multiMeta ? (multiMeta.group === 'non_nyquist') : (cfg.bandType === 'lp');
     const xOf = (bin) => !isLog
       ? pad.l + (bin / nBins) * pw
       : pad.l + (Math.log10(Math.max(1, bin)) / Math.log10(nBins)) * pw;
 
+    // Horizontal dB grid
     ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1;
     for (let db = -160; db <= 0; db += 20) {
       const y = yOf(db);
@@ -317,9 +326,51 @@
       ctx.fillText(db + ' dB', 6, y + 3);
     }
 
+    // Physical Frequency X-axis grid & tick labels (updates live when BW or Fs changes!)
+    const fMin = fsHz / (2 * nBins);
+    const fMax = fsHz / 2;
+    ctx.font = '10px JetBrains Mono, monospace';
+    if (isLog) {
+      const dMin = Math.ceil(Math.log10(Math.max(1e-3, fMin)));
+      const dMax = Math.floor(Math.log10(Math.max(1, fMax)));
+      for (let dec = dMin; dec <= dMax; dec++) {
+        const f = Math.pow(10, dec);
+        const bin = (f / fMax) * nBins;
+        if (bin >= 1 && bin <= nBins) {
+          const x = xOf(bin);
+          ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+          ctx.fillStyle = '#475569';
+          ctx.fillText(formatFreq(f), x - 18, pad.t + ph + 14);
+        }
+      }
+      // Also label Fs/2 at right edge
+      ctx.fillStyle = '#475569';
+      ctx.fillText(formatFreq(fMax), W - pad.r - 44, pad.t + ph + 14);
+    } else {
+      for (let k = 0; k <= 4; k++) {
+        const bin = (k / 4) * nBins;
+        const x = xOf(bin);
+        ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+        ctx.fillStyle = '#475569';
+        ctx.fillText(k === 0 ? '0' : formatFreq((k / 4) * fMax), Math.min(W - pad.r - 42, Math.max(pad.l, x - 18)), pad.t + ph + 14);
+      }
+    }
+
+    // Shaded signal passband
     ctx.fillStyle = 'rgba(47, 129, 247, 0.14)';
     ctx.fillRect(xOf(sim.loBin), pad.t, Math.max(3, xOf(sim.hiBin) - xOf(sim.loBin)), ph);
 
+    // Bold vertical BW boundary marker with live physical frequency
+    const xBW = xOf(sim.hiBin);
+    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(xBW, pad.t + 22); ctx.lineTo(xBW, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#b45309'; ctx.font = '700 10.5px JetBrains Mono, monospace';
+    ctx.fillText(`BW = ${formatFreq(bwHz)}`, Math.min(W - 120, Math.max(pad.l + 4, xBW - 30)), pad.t + 34);
+
+    // Spectrum trace
     ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 1.45; ctx.beginPath();
     for (let i = 1; i <= nBins; i++) {
       const x = xOf(i), y = yOf(sim.psd[i]);
@@ -330,21 +381,24 @@
     ctx.fillStyle = '#0f172a'; ctx.font = '600 11.5px JetBrains Mono, monospace';
     if (multiMeta) {
       ctx.fillText(
-        `${multiMeta.name}  |  SNDR = ${sim.sndr.toFixed(2)} dB  |  ENOB = ${sim.enob.toFixed(2)} bits  |  SFDR = ${sim.sfdr.toFixed(1)} dBc  |  THD = ${sim.thd.toFixed(1)} dB`,
-        pad.l + 10, pad.t + 15
+        `${multiMeta.name} | SNDR=${sim.sndr.toFixed(2)} dB | ENOB=${sim.enob.toFixed(2)} b | SFDR=${sim.sfdr.toFixed(1)} dBc | BW=${formatFreq(bwHz)} | Fs=${formatFreq(fsHz)}`,
+        pad.l + 8, pad.t + 14
       );
       ctx.fillStyle = '#475569'; ctx.font = '10.5px Inter, sans-serif';
       ctx.fillText(
-        isLog ? `Frequency (Log Scale, Bin 1 → Fs/2, OSR = ${sim.osr})` : `Frequency (Linear Scale, 0 → Fs/2 = ${formatFreq(sim.fs / 2)}, Nyquist-Rate)`,
-        W / 2 - 140, H - 10
+        isLog ? `Physical Frequency (Log Scale, ${formatFreq(fMin)} → Fs/2 = ${formatFreq(fMax)}, OSR = ${sim.osr})` : `Physical Frequency (Linear Scale, 0 → Fs/2 = ${formatFreq(fMax)}, Nyquist-Rate)`,
+        W / 2 - 170, H - 6
       );
     } else {
       ctx.fillText(
-        `SQNR = ${sim.unstable ? 'UNSTABLE' : sim.sqnr.toFixed(2) + ' dB'}  |  ENOB = ${sim.unstable ? '--' : sim.enob.toFixed(2) + ' bits'}  |  ${cfg.bits}-bit ${cfg.dwa && cfg.bits > 1 ? 'DWA ON' : 'No DWA'} (${cfg.manualMode ? 'MANUAL COEFFS' : 'AUTO'})`,
-        pad.l + 10, pad.t + 15
+        `SQNR=${sim.unstable ? 'UNSTABLE' : sim.sqnr.toFixed(2) + ' dB'} | ENOB=${sim.unstable ? '--' : sim.enob.toFixed(2) + ' b'} | BW=${formatFreq(bwHz)} | Fs=${formatFreq(fsHz)} | ${cfg.bits}-bit ${cfg.dwa && cfg.bits > 1 ? 'DWA' : 'NoDWA'}`,
+        pad.l + 8, pad.t + 14
       );
       ctx.fillStyle = '#475569'; ctx.font = '10.5px Inter, sans-serif';
-      ctx.fillText(isLog ? 'Frequency (Log Scale, Bin 1 → Fs/2)' : 'Frequency (Linear Scale, 0 → Fs/2, Bandpass @ Fs/4)', W / 2 - 120, H - 10);
+      ctx.fillText(
+        isLog ? `Physical Frequency (Log Scale, ${formatFreq(fMin)} → Fs/2 = ${formatFreq(fMax)}, OSR = ${cfg.osr})` : `Physical Frequency (Linear Scale, 0 → Fs/2 = ${formatFreq(fMax)}, Bandpass @ Fs/4 = ${formatFreq(fsHz / 4)})`,
+        W / 2 - 175, H - 6
+      );
     }
   }
 
@@ -1018,6 +1072,7 @@
     state.bwHz = Math.max(0.1, +document.getElementById('bwInput').value || 10) * (+document.getElementById('bwUnit').value);
     updateAll();
   }
+  document.getElementById('bwInput').addEventListener('input', readBW);
   document.getElementById('bwInput').addEventListener('change', readBW);
   document.getElementById('bwUnit').addEventListener('change', readBW);
   document.getElementById('rerunSimBtn').addEventListener('click', updateAll);
