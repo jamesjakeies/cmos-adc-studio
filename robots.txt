@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jamesjakeies.github.io/cmos-adc-studio/sitemap.xml
