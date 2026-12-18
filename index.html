@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CMOS ΣΔ ADC 技术专栏 — Interactive Blog Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- CSDN / CLASSIC TECH BLOG TOP NAVBAR -->
+  <header class="blog-navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">ΣΔ</div>
+        <div class="brand-text">
+          <span class="site-name" data-i18n="title">CMOS ΣΔ ADC 交互式设计工作室</span>
+        </div>
+        <div class="nav-authors">
+          <span>Wang Shengquan</span>
+          <span class="nav-sep">|</span>
+          <span>Supervisor: Assoc. Prof. Dr. Jagadheswaran Rajendran (PhD)</span>
+          <span class="nav-lab">Advanced IC Design Lab, CEDEC, USM</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#sec-sfg" data-i18n="tabSFG">完整电信号流图 (SFG)</a>
+        <a href="#sec-blocks" data-i18n="tabBlocks">积分器 / 加法器交互电路库</a>
+        <a href="#sec-sim" data-i18n="tabSim">实时频谱 PSD &amp; 极零点仿真</a>
+        <a href="#sec-metrics" data-i18n="tabMetrics">动态指标与 DR 测试</a>
+        <a href="#sec-math" data-i18n="tabMath">公式推导与电路映射</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="blog-btn mobile-drawer-btn" id="drawerToggleBtn" data-i18n="btnParams">参数</button>
+        <div class="lang-wrap">
+          <select id="langSelect" aria-label="Language">
+            <option value="zh">中文 (CN)</option>
+            <option value="en">English (EN)</option>
+            <option value="ms">Melayu (MY)</option>
+            <option value="it">Italiano (IT)</option>
+            <option value="es">Español (ESP)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="ja">日本語 (JP)</option>
+            <option value="ko">한국어 (KR)</option>
+          </select>
+        </div>
+        <button class="blog-btn" id="themeToggle" title="Switch Theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CLASSIC CSDN 2-COLUMN BLOG CONTAINER (Centered 1320px) -->
+  <div class="blog-container">
+    <!-- LEFT COLUMN: BLOGGER PROFILE + LIVE METRICS + INTERACTIVE CONTROL WIDGET -->
+    <aside class="blog-sidebar" id="sidebar">
+      <!-- Blogger / Column Card (Classic CSDN Left Card) -->
+      <div class="blog-card profile-card">
+        <div class="profile-top">
+          <div class="avatar">ΣΔ</div>
+          <div>
+            <div class="author-name">Wang Shengquan</div>
+            <div class="author-name">Supervisor: Assoc. Prof. Dr. Jagadheswaran Rajendran (PhD)</div>
+            <div class="author-sub" style="margin-top:2px;color:var(--blue);font-weight:600;">Advanced IC Design Lab, CEDEC, USM</div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <span class="stat-val" id="kpiSqnr">-- dB</span>
+            <span class="stat-lbl" data-i18n="kpiSqnr">实时仿真 SQNR</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="kpiEnob">-- bit</span>
+            <span class="stat-lbl" data-i18n="kpiEnob">有效位数 ENOB</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="kpiTheory">-- dB</span>
+            <span class="stat-lbl" data-i18n="kpiTheory">理论公式 SQNR</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="kpiStable">Stable ✓</span>
+            <span class="stat-lbl" data-i18n="kpiStable">环路稳定性</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADC Taxonomy Card: Non-Nyquist vs. Nyquist-Rate -->
+      <div class="blog-card" id="adcTaxonomyCard">
+        <div class="card-hd" data-i18n="taxTitle">ADC 架构分类 / ADC Taxonomy</div>
+        <div class="taxonomy-group">
+          <div class="taxonomy-label non-nyq" data-i18n="taxNonNyq">非奈奎斯特 ADC (Non-Nyquist / Oversampling)</div>
+          <div class="adc-type-grid">
+            <button class="adc-type-btn active" data-adc="sdm">Sigma-Delta (ΣΔ)</button>
+            <button class="adc-type-btn" data-adc="iadc">Incremental ΣΔ</button>
+            <button class="adc-type-btn" data-adc="nssar">Noise-Shaping SAR</button>
+          </div>
+        </div>
+        <div class="taxonomy-group">
+          <div class="taxonomy-label nyq" data-i18n="taxNyq">奈奎斯特 ADC (Nyquist-Rate)</div>
+          <div class="adc-type-grid">
+            <button class="adc-type-btn" data-adc="sar">SAR ADC</button>
+            <button class="adc-type-btn" data-adc="flash">Flash ADC</button>
+            <button class="adc-type-btn" data-adc="pipeline">Pipeline ADC</button>
+            <button class="adc-type-btn" data-adc="twostep">Two-Step ADC</button>
+            <button class="adc-type-btn" data-adc="dualslope">Dual-Slope ADC</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Presets Card (Sigma-Delta) -->
+      <div class="blog-card" id="sdmPresetsCard">
+        <div class="card-hd" data-i18n="presetsTitle">经典场景预设</div>
+        <div class="preset-bar">
+          <button class="preset-btn active" data-preset="biomed" data-i18n="p_biomed">低速生物医学 (10 kHz)</button>
+          <button class="preset-btn" data-preset="wideband" data-i18n="p_wideband">高速宽带 (2 MHz)</button>
+          <button class="preset-btn" data-preset="bandpass" data-i18n="p_bandpass">带通中频 (fs/4 BP)</button>
+          <button class="preset-btn" data-preset="highorder" data-i18n="p_highorder">4阶混合高阶</button>
+        </div>
+      </div>
+
+      <!-- Interactive Parameter Controls Card -->
+      <div class="blog-card">
+        <div class="card-hd" data-i18n="sidebarTitle">环路与架构参数</div>
+
+        <div id="sdmControls">
+        <div class="ctrl-group">
+          <label data-i18n="lblDomain">滤波器域架构 (Domain)</label>
+          <div class="seg-ctrl" id="domainCtrl">
+            <button data-val="hybrid" class="active" data-i18n="domHybrid">Hybrid CT-DT</button>
+            <button data-val="ct" data-i18n="domCT">全 CT</button>
+            <button data-val="dt" data-i18n="domDT">全 DT (SC)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label data-i18n="lblPolarity">信号极性 (Signaling)</label>
+          <div class="seg-ctrl" id="polarityCtrl">
+            <button data-val="diff" class="active" data-i18n="polDiff">全差分 (Diff)</button>
+            <button data-val="se" data-i18n="polSE">单端 (SE)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label data-i18n="lblBandTopo">频带类型 &amp; 环路拓扑</label>
+          <div class="dual-row">
+            <select id="bandType">
+              <option value="lp" data-i18n="optLP">低通 (Lowpass)</option>
+              <option value="bp" data-i18n="optBP">带通 (Bandpass fs/4)</option>
+            </select>
+            <select id="topoType">
+              <option value="ciff" data-i18n="optCIFF">CIFF (前馈)</option>
+              <option value="cifb" data-i18n="optCIFB">CIFB (反馈)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-head">
+            <label for="orderSlider" data-i18n="lblOrder">调制器阶数 $L$</label>
+            <span class="val-pill" id="orderVal">3 阶</span>
+          </div>
+          <input type="range" id="orderSlider" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-head">
+            <label for="osrSlider" data-i18n="lblOSR">过采样率 $\mathrm{OSR}$</label>
+            <span class="val-pill" id="osrVal">64</span>
+          </div>
+          <input type="range" id="osrSlider" min="4" max="8" step="1" value="6" />
+          <div class="ticks"><span>16</span><span>32</span><span>64</span><span>128</span><span>256</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-head">
+            <label for="bitsSlider" data-i18n="lblBits">量化器位数 $B$</label>
+            <span class="val-pill" id="bitsVal">3-bit (8电平)</span>
+          </div>
+          <input type="range" id="bitsSlider" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-head">
+            <label for="hinfSlider" data-i18n="lblHinf">带外增益 $H_\infty$</label>
+            <span class="val-pill" id="hinfVal">2.50</span>
+          </div>
+          <input type="range" id="hinfSlider" min="1.3" max="3.0" step="0.1" value="2.5" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-head">
+            <label for="eldSlider" data-i18n="lblELD">过剩环路延迟 $\tau_d / T_s$</label>
+            <span class="val-pill" id="eldVal">0.50 Ts</span>
+          </div>
+          <input type="range" id="eldSlider" min="0" max="1" step="0.5" value="0.5" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="slider-head">
+            <label for="bwInput" data-i18n="lblBW">目标信号带宽 $\mathrm{BW}$</label>
+            <span class="val-pill" id="fsDisplay">Fs = 1.28 MHz</span>
+          </div>
+          <div class="dual-row">
+            <input type="number" id="bwInput" value="10" min="1" max="5000" step="1" />
+            <select id="bwUnit">
+              <option value="1000" selected>kHz</option>
+              <option value="1000000">MHz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group toggle-row">
+          <label><input type="checkbox" id="optZeroChk" checked /> <span data-i18n="chkOptZero">启用局部谐振腔优化零点 ($g_1$)</span></label>
+        </div>
+        <div class="ctrl-group toggle-row">
+          <label><input type="checkbox" id="dwaChk" checked /> <span data-i18n="chkDWA">启用 1 阶 DWA (多比特 DAC 失配整形)</span></label>
+        </div>
+        </div>
+
+        <!-- Non-SDM Controls (Nyquist ADCs, IADC, NS-SAR) -->
+        <div id="nonSdmControls" style="display:none;">
+          <div class="ctrl-group">
+            <div class="slider-head">
+              <label for="nyqBits" data-i18n="lblNyqBits">分辨率位数 $N$</label>
+              <span class="val-pill" id="nyqBitsVal">12-bit</span>
+            </div>
+            <input type="range" id="nyqBits" min="4" max="16" step="1" value="12" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="slider-head">
+              <label for="nyqFsVal" data-i18n="lblNyqFs">采样率 $f_s$</label>
+              <span class="val-pill" id="nyqBwDisplay">BW = 5.00 MHz</span>
+            </div>
+            <div class="dual-row">
+              <input type="number" id="nyqFsVal" value="10" min="0.1" max="5000" step="0.5" />
+              <select id="nyqFsUnit">
+                <option value="1000">kHz</option>
+                <option value="1000000" selected>MHz</option>
+                <option value="1000000000">GHz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ctrl-group" id="nyqOsrGroup" style="display:none;">
+            <div class="slider-head">
+              <label for="nyqOsr" data-i18n="lblOSR">过采样率 $\mathrm{OSR}$</label>
+              <span class="val-pill" id="nyqOsrVal">16</span>
+            </div>
+            <input type="range" id="nyqOsr" min="2" max="8" step="1" value="4" />
+            <div class="ticks"><span>4</span><span>8</span><span>16</span><span>64</span><span>256</span></div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="slider-head">
+              <label for="nyqMis" data-i18n="lblNyqMis">电容 / 电阻失配 $\sigma$</label>
+              <span class="val-pill" id="nyqMisVal">0.25%</span>
+            </div>
+            <input type="range" id="nyqMis" min="0.05" max="2.0" step="0.05" value="0.25" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="slider-head">
+              <label for="nyqNoise" data-i18n="lblNyqNoise">热噪声 / 比较器噪声</label>
+              <span class="val-pill" id="nyqNoiseVal">150 µV</span>
+            </div>
+            <input type="range" id="nyqNoise" min="10" max="2000" step="10" value="150" />
+          </div>
+        </div>
+
+        <button class="blog-btn primary sim-run-main" id="sidebarSimBtn" data-i18n="btnRunSim">运行仿真</button>
+      </div>
+
+      <!-- Article TOC Card -->
+      <div class="blog-card toc-card">
+        <div class="card-hd" data-i18n="tocTitle">文章目录</div>
+        <ul class="toc-list">
+          <li><a href="#sec-sfg" data-i18n="tabSFG">完整电信号流图 (SFG)</a></li>
+          <li><a href="#sec-blocks" data-i18n="tabBlocks">积分器 / 加法器交互电路库</a></li>
+          <li><a href="#sec-sim" data-i18n="tabSim">实时频谱 PSD &amp; 极零点仿真</a></li>
+          <li><a href="#sec-metrics" data-i18n="tabMetrics">动态指标与 DR 测试</a></li>
+          <li><a href="#sec-math" data-i18n="tabMath">公式推导与电路映射</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: FULL INTERACTIVE TECHNICAL BLOG ARTICLE -->
+    <article class="blog-article">
+      <!-- Article Header with Pioneers Background Banner (Einstein, Bohr, Noyce, Kilby) -->
+      <header class="article-header pioneers-hero">
+        <div class="hero-content">
+          <div class="hero-top-row">
+            <h1 class="article-title" data-i18n="title">CMOS ΣΔ ADC 交互式设计工作室</h1>
+            <div class="hero-authors">
+              <div><strong>Wang Shengquan</strong> &nbsp;|&nbsp; Supervisor: <strong>Assoc. Prof. Dr. Jagadheswaran Rajendran</strong> (PhD)</div>
+              <div class="hero-lab">Advanced IC Design Lab, CEDEC, USM</div>
+            </div>
+          </div>
+          <div class="hero-sub-row">
+            <p class="article-meta" data-i18n="subtitle">CT / DT / Hybrid • 低通与带通 • 全差分与单端 • 实时 DSP 仿真</p>
+            <span class="badge-info" id="sfgSummaryBadge">L=3 • HYBRID • 3-bit</span>
+          </div>
+          <div class="hero-caption">In tribute to Albert Einstein • Niels Bohr • Robert Noyce • Jack Kilby</div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: MODULAR BUILDER + DYNAMIC SFG -->
+      <section id="sec-sfg" class="article-section">
+        <h2 class="sec-h2" data-i18n="sfgTitle">动态交互式系统电信号流图 (Signal Flow Graph)</h2>
+        <p class="sec-desc" data-i18n-html="sfgSub">随阶数、CT/DT/Hybrid、CIFF/CIFB、低通/带通与 ELD 实时重构；<strong>点击图中任意模块</strong>查看对应电路与传递函数。</p>
+
+        <div class="builder-box">
+          <div class="builder-toolbar">
+            <div class="builder-actions">
+              <button class="blog-btn primary" id="addCTBtn" data-i18n="btnAddCT">+ CT 积分器</button>
+              <button class="blog-btn primary" id="addDTBtn" data-i18n="btnAddDT">+ DT 积分器</button>
+              <button class="blog-btn danger" id="removeStageBtn" data-i18n="btnDelStage">− 删除末级</button>
+              <div class="bit-quick" id="bitQuickBar" title="Quantizer Bits">
+                <button data-b="1">1b</button>
+                <button data-b="2">2b</button>
+                <button data-b="3" class="active">3b</button>
+                <button data-b="4">4b</button>
+                <button data-b="5">5b</button>
+              </div>
+              <button class="blog-btn" id="autoSynthBtn" data-i18n="btnAutoSynth">自动综合最优系数</button>
+              <button class="blog-btn primary" id="builderSimBtn" data-i18n="btnRunSim">运行仿真</button>
+            </div>
+          </div>
+          <div class="stage-strip" id="stageStrip"></div>
+        </div>
+
+        <!-- Custom Architecture Structure Builder for Nyquist & Other Non-Nyquist ADCs -->
+        <div class="builder-box" id="archBuilderBox" style="display:none;"></div>
+
+        <div class="svg-stage" id="sfgContainer"></div>
+        <div class="blockquote-note">
+          <div class="insp-title" data-i18n="inspHeader">模块深度解析（点击上方任意方框切换）</div>
+          <div class="insp-body" id="sfgInspectorBody"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CMOS BUILDING BLOCKS -->
+      <section id="sec-blocks" class="article-section">
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-h2" data-i18n="blkTitle">CMOS 核心电路模块交互图库（连续 / 离散积分器与加法器）</h2>
+            <p class="sec-desc" data-i18n-html="blkSub">支持一键切换 <strong>全差分 / 单端</strong> 与 <strong>开关电容两相时钟 (Φ1 采样 / Φ2 积分) 实时电荷流向动画</strong>。</p>
+          </div>
+        </div>
+        <div class="block-controls">
+          <select id="blockSelector">
+            <option value="ct_int" data-i18n="b_ct_int">1. 连续时间积分器 (CT Active-RC Integrator)</option>
+            <option value="ct_sum" data-i18n="b_ct_sum">2. 连续时间加法器 (CT Active-RC Summer)</option>
+            <option value="dt_int" data-i18n="b_dt_int">3. 离散时间积分器 (DT Switched-Cap Integrator)</option>
+            <option value="dt_sum" data-i18n="b_dt_sum">4. 离散时间加法器 (DT Passive Cap Summer)</option>
+            <option value="bp_res" data-i18n="b_bp_res">5. 带通离散谐振器 (Bandpass fs/4 Resonator)</option>
+            <option value="quant_dwa" data-i18n="b_quant_dwa">6. 多比特量化器 + 1阶 DWA 温度计 DAC</option>
+          </select>
+          <button class="blog-btn primary" id="phaseToggleBtn">切换时钟相: Φ1 (采样相)</button>
+        </div>
+        <div class="svg-stage" id="blockSvgContainer"></div>
+        <div class="blockquote-note">
+          <div class="insp-title" id="blockInfoTitle"></div>
+          <div class="insp-body" id="blockInfoBody"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: LIVE DSP SIMULATION -->
+      <section id="sec-sim" class="article-section">
+        <div class="sec-head-row">
+          <h2 class="sec-h2" data-i18n="tabSim">实时频谱 PSD &amp; 极零点仿真</h2>
+          <button class="blog-btn primary" id="rerunSimBtn" data-i18n="rerunBtn">重新运行仿真</button>
+        </div>
+        <div class="sim-grid">
+          <div class="chart-card" id="pzCard">
+            <h4 data-i18n="pzTitle">Z 平面极零点分布 (Pole-Zero Map)</h4>
+            <canvas id="pzCanvas" width="440" height="330"></canvas>
+          </div>
+          <div class="chart-card" id="tfCard">
+            <h4 data-i18n="tfTitle">传递函数幅频响应 |NTF(f)| &amp; |STF(f)|</h4>
+            <canvas id="tfCanvas" width="520" height="330"></canvas>
+          </div>
+          <div class="chart-card wide">
+            <h4 data-i18n="psdTitle">实时浏览器端时域行为级仿真输出 PSD (4096-pt Hann FFT)</h4>
+            <canvas id="psdCanvas" width="980" height="295"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3.5: DEDICATED DYNAMIC METRICS TABLE & DYNAMIC RANGE (DR) SWEEP TEST -->
+      <section id="sec-metrics" class="article-section">
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-h2" data-i18n="metricsTitle">ADC 动态性能指标汇总表与 Dynamic Range (DR) 扫描测试</h2>
+            <p class="sec-desc" data-i18n="metricsSub">通过 11 点输入幅度扫描（-80 dBFS 至 -0.5 dBFS）实测 Dynamic Range、Peak SNDR、MSA、SNR、SFDR、THD、NSD 与 IAAF。</p>
+          </div>
+          <div class="builder-actions">
+            <button class="blog-btn primary" id="runDRTestBtn" data-i18n="btnRunDR">运行 DR 幅度扫描测试</button>
+            <button class="blog-btn" id="exportCsvBtn" data-i18n="btnExportCSV">导出 CSV 指标表</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="chart-card">
+            <h4 data-i18n="drChartTitle">Dynamic Range (DR) &amp; MSA 幅度扫描曲线</h4>
+            <canvas id="drCanvas" width="520" height="330"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4 data-i18n="metricsTableTitle">实测动态性能指标汇总 (Performance Summary Table)</h4>
+            <div class="metrics-table-wrap">
+              <table class="param-table" id="metricsTable">
+                <thead>
+                  <tr>
+                    <th data-i18n="thMetric">动态指标 (Metric)</th>
+                    <th data-i18n="thMeasured">实测值 (Measured)</th>
+                    <th data-i18n="thNote">定义 / 说明</th>
+                  </tr>
+                </thead>
+                <tbody id="metricsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MATH DERIVATION & CIRCUIT MAPPING -->
+      <section id="sec-math" class="article-section">
+        <h2 class="sec-h2" data-i18n="tabMath">公式推导与电路映射</h2>
+        <div class="math-grid" id="mathContainer"></div>
+      </section>
+
+      <footer class="article-footer">
+        Wang Shengquan &amp; Assoc. Prof. Dr. Jagadheswaran Rajendran (PhD, Supervisor) • Advanced IC Design Lab, CEDEC, USM
+      </footer>
+    </article>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="dsp_engine.js"></script>
+  <script src="nyquist_engine.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
