@@ -430,6 +430,11 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; backgrou
 }
 .hero-authors strong { color: var(--blue); font-weight: 700; }
 .hero-lab { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+.hero-ack {
+  font-size: 11.5px; color: var(--text); line-height: 1.45;
+  margin-top: 5px; max-width: 520px; margin-left: auto;
+}
+.hero-ack strong { color: var(--blue); font-weight: 700; }
 .hero-sub-row {
   display: flex; justify-content: space-between; align-items: center;
   gap: 10px; flex-wrap: wrap; margin-top: 6px;
