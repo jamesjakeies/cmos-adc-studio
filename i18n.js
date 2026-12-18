@@ -4,6 +4,16 @@
  */
 const I18N = {
   zh: {
+    tabAnim: "原理与数字后端动画",
+    animTitle: "交互式 ADC 工作原理与数字后端协作演示动画",
+    animSub: "随所选 ADC 架构、自定义结构与参数实时演进；支持暂停、单步时钟推进、手动调节 Vin 及切换数字后端滤波器。",
+    btnAnimPlay: "播放",
+    btnAnimPause: "暂停",
+    btnAnimStep: "单步 +1 Clk",
+    btnAnimReset: "重置",
+    optAnimSine: "动态正弦波输入",
+    optAnimManual: "手动拖动 Vin 探针",
+
     btnMobileAdc: "更换 ADC 类型",
     btnMobileParams: "相关参数",
 
@@ -110,6 +120,16 @@ const I18N = {
     btnParams: '参数', btnAddCT: '+ CT 积分器', btnAddDT: '+ DT 积分器', btnDelStage: '− 删除末级', btnAutoSynth: '自动综合最优系数', btnRunSim: '运行仿真', tabMetrics:'动态指标与 DR 测试', metricsTitle:'ADC 动态性能指标汇总表与 Dynamic Range (DR) 扫描测试', metricsSub:'通过 11 点输入幅度扫描（-80 dBFS 至 -0.5 dBFS）实测 Dynamic Range、Peak SNDR、MSA、SNR、SFDR、THD、NSD 与 IAAF。', btnRunDR:'运行 DR 幅度扫描测试', btnExportCSV:'导出 CSV 指标表', drChartTitle:'Dynamic Range (DR) & MSA 幅度扫描曲线', metricsTableTitle:'实测动态性能指标汇总', thMetric:'动态指标', thMeasured:'实测值', thNote:'定义 / 说明',
   },
   en: {
+    tabAnim: "Live Animation & DSP",
+    animTitle: "Interactive ADC Operation & Digital Backend Collaboration Animation",
+    animSub: "Adapts live to every ADC type, custom structure, and parameter; supports Pause, Step +1 Clock, Manual Vin Probe, and Digital Decimation Filter switching.",
+    btnAnimPlay: "Play",
+    btnAnimPause: "Pause",
+    btnAnimStep: "Step +1 Clk",
+    btnAnimReset: "Reset",
+    optAnimSine: "Live Sine Input",
+    optAnimManual: "Manual Vin Probe",
+
     btnMobileAdc: "ADC Type",
     btnMobileParams: "Parameters",
 
@@ -216,6 +236,16 @@ const I18N = {
     btnParams: 'Params', btnAddCT: '+ CT Stage', btnAddDT: '+ DT Stage', btnDelStage: '− Remove', btnAutoSynth: 'Auto-Synthesize', btnRunSim: 'Run Simulation', tabMetrics:'Dynamic Metrics & DR Test', metricsTitle:'ADC Dynamic Performance Table & Dynamic Range (DR) Sweep', metricsSub:'11-point amplitude sweep (-80 to -0.5 dBFS) measuring Dynamic Range, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Run DR Amplitude Sweep', btnExportCSV:'Export Metrics CSV', drChartTitle:'Dynamic Range (DR) & MSA Sweep Curve', metricsTableTitle:'Measured Dynamic Performance Summary', thMetric:'Metric', thMeasured:'Measured', thNote:'Definition / Notes',
   },
   ms: {
+    tabAnim: "Animasi & DSP Digital",
+    animTitle: "Animasi Interaktif Operasi ADC & Kerjasama Bahagian Belakang Digital",
+    animSub: "Berubah secara langsung mengikut jenis ADC, struktur dan parameter; menyokong Jeda, Langkah +1 Jam, dan Penapis Desimasi Digital.",
+    btnAnimPlay: "Main",
+    btnAnimPause: "Jeda",
+    btnAnimStep: "Langkah +1 Clk",
+    btnAnimReset: "Set Semula",
+    optAnimSine: "Input Sinus Langsung",
+    optAnimManual: "Prob Vin Manual",
+
     btnMobileAdc: "Jenis ADC",
     btnMobileParams: "Parameter",
 
@@ -322,6 +352,16 @@ const I18N = {
     btnParams: 'Tetapan', btnAddCT: '+ Peringkat CT', btnAddDT: '+ Peringkat DT', btnDelStage: '− Buang', btnAutoSynth: 'Auto-Sintesis', btnRunSim: 'Jalankan Simulasi', tabMetrics:'Metrik Dinamik & Ujian DR', metricsTitle:'Jadual Prestasi Dinamik ADC & Sapuan Julat Dinamik (DR)', metricsSub:'Sapuan amplitud 11 titik (-80 hingga -0.5 dBFS) mengukur DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Jalankan Ujian Sapuan DR', btnExportCSV:'Eksport CSV', drChartTitle:'Lengkung Sapuan Julat Dinamik (DR) & MSA', metricsTableTitle:'Ringkasan Metrik Dinamik', thMetric:'Metrik', thMeasured:'Nilai Diukur', thNote:'Definisi / Nota',
   },
   it: {
+    tabAnim: "Animazione & DSP",
+    animTitle: "Animazione Interattiva ADC & Collaborazione Backend Digitale",
+    animSub: "Si adatta in tempo reale a ogni architettura ADC e parametro; supporta Pausa, Passo +1 Clock, Sonda Vin Manuale e Filtro Digitale.",
+    btnAnimPlay: "Riproduci",
+    btnAnimPause: "Pausa",
+    btnAnimStep: "Passo +1 Clk",
+    btnAnimReset: "Ripristina",
+    optAnimSine: "Ingresso Sinusoide",
+    optAnimManual: "Sonda Vin Manuale",
+
     btnMobileAdc: "Tipo ADC",
     btnMobileParams: "Parametri",
 
@@ -428,6 +468,16 @@ const I18N = {
     btnParams: 'Parametri', btnAddCT: '+ Stadio CT', btnAddDT: '+ Stadio DT', btnDelStage: '− Rimuovi', btnAutoSynth: 'Auto-Sintesi', btnRunSim: 'Avvia Simulazione', tabMetrics:'Metriche Dinamiche & DR', metricsTitle:'Tabella Prestazioni Dinamiche ADC e Test Dynamic Range (DR)', metricsSub:'Scansione ampiezza a 11 punti (-80 a -0.5 dBFS) per DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD e IAAF.', btnRunDR:'Avvia Test DR', btnExportCSV:'Esporta CSV', drChartTitle:'Curva Dynamic Range (DR) e MSA', metricsTableTitle:'Riepilogo Metriche Dinamiche', thMetric:'Metrica', thMeasured:'Valore Misurato', thNote:'Definizione / Note',
   },
   es: {
+    tabAnim: "Animación y DSP",
+    animTitle: "Animación Interactiva del ADC y Colaboración con Backend Digital",
+    animSub: "Se adapta en tiempo real a cada arquitectura ADC y parámetro; permite Pausa, Paso +1 Reloj, Sonda Vin Manual y Filtro de Diezmado.",
+    btnAnimPlay: "Reproducir",
+    btnAnimPause: "Pausar",
+    btnAnimStep: "Paso +1 Clk",
+    btnAnimReset: "Reiniciar",
+    optAnimSine: "Entrada Senoidal",
+    optAnimManual: "Sonda Vin Manual",
+
     btnMobileAdc: "Tipo ADC",
     btnMobileParams: "Parámetros",
 
@@ -534,6 +584,16 @@ const I18N = {
     btnParams: 'Parámetros', btnAddCT: '+ Etapa CT', btnAddDT: '+ Etapa DT', btnDelStage: '− Quitar', btnAutoSynth: 'Auto-Síntesis', btnRunSim: 'Ejecutar Simulación', tabMetrics:'Métricas Dinámicas y DR', metricsTitle:'Tabla de Rendimiento Dinámico ADC y Prueba Dynamic Range (DR)', metricsSub:'Barrido de amplitud de 11 puntos (-80 a -0.5 dBFS) para DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD e IAAF.', btnRunDR:'Ejecutar Prueba DR', btnExportCSV:'Exportar CSV', drChartTitle:'Curva de Rango Dinámico (DR) y MSA', metricsTableTitle:'Resumen de Métricas Dinámicas', thMetric:'Métrica', thMeasured:'Valor Medido', thNote:'Definición / Notas',
   },
   fr: {
+    tabAnim: "Animation & DSP",
+    animTitle: "Animation Interactive ADC & Collaboration Backend Numérique",
+    animSub: "S'adapte en temps réel à chaque architecture ADC et paramètre ; Pause, Pas +1 Horloge, Sonde Vin Manuelle et Filtre Numérique.",
+    btnAnimPlay: "Lire",
+    btnAnimPause: "Pause",
+    btnAnimStep: "Pas +1 Clk",
+    btnAnimReset: "Réinitialiser",
+    optAnimSine: "Entrée Sinusoïdale",
+    optAnimManual: "Sonde Vin Manuelle",
+
     btnMobileAdc: "Type ADC",
     btnMobileParams: "Paramètres",
 
@@ -640,6 +700,16 @@ const I18N = {
     btnParams: 'Paramètres', btnAddCT: '+ Étage CT', btnAddDT: '+ Étage DT', btnDelStage: '− Retirer', btnAutoSynth: 'Auto-Synthèse', btnRunSim: 'Lancer la Simulation', tabMetrics:'Métriques Dynamiques & DR', metricsTitle:'Tableau des Performances Dynamiques & Test Dynamic Range (DR)', metricsSub:'Balayage 11 points (-80 à -0.5 dBFS) mesurant DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Lancer le Test DR', btnExportCSV:'Exporter CSV', drChartTitle:'Courbe Dynamic Range (DR) & MSA', metricsTableTitle:'Synthèse des Métriques Dynamiques', thMetric:'Métrique', thMeasured:'Valeur Mesurée', thNote:'Définition / Notes',
   },
   pt: {
+    tabAnim: "Animação e DSP",
+    animTitle: "Animação Interativa de Operação ADC e Backend Digital",
+    animSub: "Adapta-se em tempo real a cada arquitetura ADC e parâmetro; Pausa, Passo +1 Clock, Sonda Vin Manual e Filtro Digital.",
+    btnAnimPlay: "Reproduzir",
+    btnAnimPause: "Pausar",
+    btnAnimStep: "Passo +1 Clk",
+    btnAnimReset: "Redefinir",
+    optAnimSine: "Entrada Senoidal",
+    optAnimManual: "Sonda Vin Manual",
+
     btnMobileAdc: "Tipo ADC",
     btnMobileParams: "Parâmetros",
 
@@ -746,6 +816,16 @@ const I18N = {
     btnParams: 'Parâmetros', btnAddCT: '+ Estágio CT', btnAddDT: '+ Estágio DT', btnDelStage: '− Remover', btnAutoSynth: 'Auto-Síntese', btnRunSim: 'Executar Simulação', tabMetrics:'Métricas Dinâmicas & DR', metricsTitle:'Tabela de Desempenho Dinâmico ADC & Teste Dynamic Range (DR)', metricsSub:'Varredura de 11 pontos (-80 a -0.5 dBFS) medindo DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Executar Teste DR', btnExportCSV:'Exportar CSV', drChartTitle:'Curva Dynamic Range (DR) & MSA', metricsTableTitle:'Resumo de Métricas Dinâmicas', thMetric:'Métrica', thMeasured:'Valor Medido', thNote:'Definição / Notas',
   },
   ja: {
+    tabAnim: "動作＆DSPアニメ",
+    animTitle: "インタラクティブ ADC 動作原理＆デジタル後段連携アニメーション",
+    animSub: "選択した ADC 構造・パラメータに応じてリアルタイム変化。一時停止、1クロック進行、手動 Vin 調整、デジタルフィルタ切替に対応。",
+    btnAnimPlay: "再生",
+    btnAnimPause: "一時停止",
+    btnAnimStep: "1 Clk 進む",
+    btnAnimReset: "リセット",
+    optAnimSine: "正弦波入力",
+    optAnimManual: "手動 Vin プローブ",
+
     btnMobileAdc: "ADC 切替",
     btnMobileParams: "パラメータ",
 
@@ -852,6 +932,16 @@ const I18N = {
     btnParams: 'パラメータ', btnAddCT: '+ CT 積分器', btnAddDT: '+ DT 積分器', btnDelStage: '− 最終段削除', btnAutoSynth: '最適係数自動計算', btnRunSim: 'シミュレーション実行', tabMetrics:'動的指標 & DR テスト', metricsTitle:'ADC 動的性能指標サマリー & ダイナミックレンジ (DR) スイープ', metricsSub:'11点入力振幅スイープ (-80〜-0.5 dBFS) により DR、Peak SNDR、MSA、SNR、SFDR、THD、NSD、IAAF を実測。', btnRunDR:'DR 振幅スイープ実行', btnExportCSV:'CSV エクスポート', drChartTitle:'ダイナミックレンジ (DR) & MSA 特性曲線', metricsTableTitle:'実測動的性能サマリー表', thMetric:'動的指標', thMeasured:'実測値', thNote:'定義 / 備考',
   },
   ko: {
+    tabAnim: "동작 & DSP 애니메이션",
+    animTitle: "인터랙티브 ADC 동작 원리 및 디지털 백엔드 협업 애니메이션",
+    animSub: "선택한 ADC 구조와 파라미터에 따라 실시간으로 변화합니다. 일시정지, 1클럭 스텝, 수동 Vin 조절 및 디지털 필터 전환 지원.",
+    btnAnimPlay: "재생",
+    btnAnimPause: "일시정지",
+    btnAnimStep: "스텝 +1 Clk",
+    btnAnimReset: "초기화",
+    optAnimSine: "사인파 입력",
+    optAnimManual: "수동 Vin 프로브",
+
     btnMobileAdc: "ADC 유형",
     btnMobileParams: "파라미터",
 

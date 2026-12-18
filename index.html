@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- CSDN / CLASSIC TECH BLOG TOP NAVBAR -->
@@ -71,6 +71,7 @@
 
       <nav class="nav-links">
         <a href="#sec-sfg" data-i18n="tabSFG">完整电信号流图 (SFG)</a>
+        <a href="#sec-anim" data-i18n="tabAnim">原理与数字后端动画</a>
         <a href="#sec-blocks" data-i18n="tabBlocks">积分器 / 加法器交互电路库</a>
         <a href="#sec-sim" data-i18n="tabSim">实时频谱 PSD &amp; 极零点仿真</a>
         <a href="#sec-metrics" data-i18n="tabMetrics">动态指标与 DR 测试</a>
@@ -333,6 +334,7 @@
         <div class="card-hd" data-i18n="tocTitle">文章目录</div>
         <ul class="toc-list">
           <li><a href="#sec-sfg" data-i18n="tabSFG">完整电信号流图 (SFG)</a></li>
+          <li><a href="#sec-anim" data-i18n="tabAnim">原理与数字后端动画</a></li>
           <li><a href="#sec-blocks" data-i18n="tabBlocks">积分器 / 加法器交互电路库</a></li>
           <li><a href="#sec-sim" data-i18n="tabSim">实时频谱 PSD &amp; 极零点仿真</a></li>
           <li><a href="#sec-metrics" data-i18n="tabMetrics">动态指标与 DR 测试</a></li>
@@ -397,6 +399,46 @@
         <div class="blockquote-note">
           <div class="insp-title" data-i18n="inspHeader">模块深度解析（点击上方任意方框切换）</div>
           <div class="insp-body" id="sfgInspectorBody"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.5: INTERACTIVE WORKING PRINCIPLE & DIGITAL BACKEND ANIMATION -->
+      <section id="sec-anim" class="article-section">
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-h2" data-i18n="animTitle">交互式 ADC 工作原理与数字后端协作演示动画</h2>
+            <p class="sec-desc" data-i18n="animSub">随所选 ADC 架构、自定义结构与参数实时演进；支持暂停、单步时钟推进、手动调节输入电平及切换数字后端滤波器。</p>
+          </div>
+        </div>
+        <div class="anim-toolbar">
+          <div class="builder-actions">
+            <button class="blog-btn primary" id="animPlayBtn" data-i18n="btnAnimPause">暂停</button>
+            <button class="blog-btn" id="animStepBtn" data-i18n="btnAnimStep">单步 +1 Clk</button>
+            <button class="blog-btn" id="animResetBtn" data-i18n="btnAnimReset">重置</button>
+            <select id="animSpeedSel" aria-label="Animation Speed" style="width:auto;">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="2">2.0×</option>
+            </select>
+            <select id="animInputMode" aria-label="Input Mode" style="width:auto;">
+              <option value="sine" data-i18n="optAnimSine" selected>动态正弦波输入</option>
+              <option value="manual" data-i18n="optAnimManual">手动拖动 Vin 探针</option>
+            </select>
+            <div class="anim-vin-wrap" id="animVinWrap" style="display:none;">
+              <span>Vin:</span>
+              <input type="range" id="animVinSlider" min="-0.95" max="0.95" step="0.01" value="0.37" style="width:110px;" />
+              <span class="val-pill" id="animVinVal">+0.37 V</span>
+            </div>
+            <select id="animDigFilter" aria-label="Digital Backend Filter" style="width:auto;">
+              <option value="sinc3">Digital DSP: Sinc³ (CIC-3)</option>
+              <option value="sinc4">Digital DSP: Sinc⁴ (CIC-4)</option>
+              <option value="fir">Digital DSP: Halfband FIR</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-card" style="padding:8px;">
+          <canvas id="animCanvas" width="980" height="356"></canvas>
         </div>
       </section>
 
@@ -496,10 +538,11 @@
     </article>
   </div>
 
-  <script src="i18n.js?v=5"></script>
-  <script src="dsp_engine.js?v=5"></script>
-  <script src="nyquist_engine.js?v=5"></script>
-  <script src="diagrams.js?v=5"></script>
-  <script src="app.js?v=6"></script>
+  <script src="i18n.js?v=8"></script>
+  <script src="dsp_engine.js?v=8"></script>
+  <script src="nyquist_engine.js?v=8"></script>
+  <script src="diagrams.js?v=8"></script>
+  <script src="anim_engine.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

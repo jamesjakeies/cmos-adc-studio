@@ -766,6 +766,11 @@
     const mathBox = document.getElementById('mathContainer');
     mathBox.innerHTML = MultiADCEngine.getMathHTML(type, params, sim, state.lang);
     typesetMath(mathBox);
+    if (window.AnimEngine) {
+      const df = document.getElementById('animDigFilter');
+      if (df) df.style.display = 'none';
+      AnimEngine.syncConfig(state, state.lang);
+    }
   }
 
   function updateAll(resetDomainTypes = false) {
@@ -819,6 +824,11 @@
     drawDRChart(drRes);
     renderMetricsTable(state, ntf, sim, drRes);
     renderMathTab(state, ntf, sim);
+    if (window.AnimEngine) {
+      const df = document.getElementById('animDigFilter');
+      if (df) df.style.display = '';
+      AnimEngine.syncConfig(state, state.lang);
+    }
   }
 
   function updateInspector() {
@@ -1068,6 +1078,64 @@
     });
   });
 
+  // Interactive Animation Stage Controls
+  const animPlayBtn = document.getElementById('animPlayBtn');
+  if (animPlayBtn) {
+    animPlayBtn.addEventListener('click', () => {
+      if (!window.AnimEngine) return;
+      const next = !AnimEngine.isRunning();
+      AnimEngine.setRunning(next);
+      animPlayBtn.textContent = next ? t('btnAnimPause') : t('btnAnimPlay');
+      animPlayBtn.blur();
+    });
+  }
+  const animStepBtn = document.getElementById('animStepBtn');
+  if (animStepBtn) {
+    animStepBtn.addEventListener('click', () => {
+      if (!window.AnimEngine) return;
+      AnimEngine.stepOnce();
+      if (animPlayBtn) animPlayBtn.textContent = t('btnAnimPlay');
+      animStepBtn.blur();
+    });
+  }
+  const animResetBtn = document.getElementById('animResetBtn');
+  if (animResetBtn) {
+    animResetBtn.addEventListener('click', () => {
+      if (window.AnimEngine) AnimEngine.reset();
+      animResetBtn.blur();
+    });
+  }
+  const animSpeedSel = document.getElementById('animSpeedSel');
+  if (animSpeedSel) {
+    animSpeedSel.addEventListener('change', (e) => {
+      if (window.AnimEngine) AnimEngine.setSpeed(+e.target.value || 1);
+    });
+  }
+  const animInputMode = document.getElementById('animInputMode');
+  const animVinWrap = document.getElementById('animVinWrap');
+  if (animInputMode) {
+    animInputMode.addEventListener('change', (e) => {
+      const m = e.target.value;
+      if (animVinWrap) animVinWrap.style.display = m === 'manual' ? 'inline-flex' : 'none';
+      if (window.AnimEngine) AnimEngine.setControl('inputMode', m);
+    });
+  }
+  const animVinSlider = document.getElementById('animVinSlider');
+  if (animVinSlider) {
+    animVinSlider.addEventListener('input', (e) => {
+      const v = +e.target.value;
+      const lbl = document.getElementById('animVinVal');
+      if (lbl) lbl.textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)} V`;
+      if (window.AnimEngine) AnimEngine.setControl('manualVin', v);
+    });
+  }
+  const animDigFilter = document.getElementById('animDigFilter');
+  if (animDigFilter) {
+    animDigFilter.addEventListener('change', (e) => {
+      if (window.AnimEngine) AnimEngine.setControl('digFilter', e.target.value);
+    });
+  }
+
   window.addEventListener('resize', updateViewportBadge);
   window.addEventListener('orientationchange', updateViewportBadge);
   window.addEventListener('DOMContentLoaded', () => {
@@ -1075,6 +1143,7 @@
     applyTheme();
     applyLanguage();
     updateViewportBadge();
+    if (window.AnimEngine) AnimEngine.init('animCanvas');
     updateAll(true);
     typesetMath(document.body);
   });
