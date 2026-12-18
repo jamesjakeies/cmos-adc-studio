@@ -920,10 +920,36 @@
     updateAll();
   });
 
-  // Mobile drawer toggle
-  document.getElementById('drawerToggleBtn').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('open');
-  });
+  // Mobile quick-action buttons (open target section, blur immediately so button color resets on touch)
+  let mobileActiveTarget = null;
+  const openMobileSection = (btn, targetId) => {
+    const sb = document.getElementById('sidebar');
+    if (sb.classList.contains('open') && mobileActiveTarget === targetId) {
+      sb.classList.remove('open');
+      mobileActiveTarget = null;
+    } else {
+      sb.classList.add('open');
+      mobileActiveTarget = targetId;
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    btn.blur();
+  };
+  const mAdcBtn = document.getElementById('mobileAdcBtn');
+  if (mAdcBtn) mAdcBtn.addEventListener('click', () => openMobileSection(mAdcBtn, 'adcTaxonomyCard'));
+  const mParamsBtn = document.getElementById('mobileParamsBtn');
+  if (mParamsBtn) mParamsBtn.addEventListener('click', () => openMobileSection(mParamsBtn, 'paramCard'));
+  const mSimBtn = document.getElementById('mobileSimBtn');
+  if (mSimBtn) {
+    mSimBtn.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+      mobileActiveTarget = null;
+      updateAll();
+      const simEl = document.getElementById('sec-sim');
+      if (simEl) simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      mSimBtn.blur();
+    });
+  }
 
   document.getElementById('langSelect').addEventListener('change', (e) => {
     state.lang = e.target.value;

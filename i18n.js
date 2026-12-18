@@ -4,6 +4,9 @@
  */
 const I18N = {
   zh: {
+    btnMobileAdc: "更换 ADC 类型",
+    btnMobileParams: "相关参数",
+
     ackTitle: "致谢 / Acknowledgments",
     ackBody: "特别感谢 <strong>Dr. Selvakumar Mariappan (PhD)</strong> 与 <strong>Dr. Norhamizah Idros (PhD)</strong> 两位博士在<strong>技术开发</strong>与<strong>芯片测试</strong>方面所给予的宝贵帮助与重要贡献（Advanced IC Design Lab, CEDEC, USM）。",
 
@@ -107,6 +110,9 @@ const I18N = {
     btnParams: '参数', btnAddCT: '+ CT 积分器', btnAddDT: '+ DT 积分器', btnDelStage: '− 删除末级', btnAutoSynth: '自动综合最优系数', btnRunSim: '运行仿真', tabMetrics:'动态指标与 DR 测试', metricsTitle:'ADC 动态性能指标汇总表与 Dynamic Range (DR) 扫描测试', metricsSub:'通过 11 点输入幅度扫描（-80 dBFS 至 -0.5 dBFS）实测 Dynamic Range、Peak SNDR、MSA、SNR、SFDR、THD、NSD 与 IAAF。', btnRunDR:'运行 DR 幅度扫描测试', btnExportCSV:'导出 CSV 指标表', drChartTitle:'Dynamic Range (DR) & MSA 幅度扫描曲线', metricsTableTitle:'实测动态性能指标汇总', thMetric:'动态指标', thMeasured:'实测值', thNote:'定义 / 说明',
   },
   en: {
+    btnMobileAdc: "ADC Type",
+    btnMobileParams: "Parameters",
+
     ackTitle: "Acknowledgments",
     ackBody: "Special thanks to <strong>Dr. Selvakumar Mariappan (PhD)</strong> and <strong>Dr. Norhamizah Idros (PhD)</strong> for their invaluable contributions and dedicated support in <strong>technology development</strong> and <strong>chip testing</strong> at the Advanced IC Design Lab, CEDEC, USM.",
 
@@ -210,6 +216,9 @@ const I18N = {
     btnParams: 'Params', btnAddCT: '+ CT Stage', btnAddDT: '+ DT Stage', btnDelStage: '− Remove', btnAutoSynth: 'Auto-Synthesize', btnRunSim: 'Run Simulation', tabMetrics:'Dynamic Metrics & DR Test', metricsTitle:'ADC Dynamic Performance Table & Dynamic Range (DR) Sweep', metricsSub:'11-point amplitude sweep (-80 to -0.5 dBFS) measuring Dynamic Range, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Run DR Amplitude Sweep', btnExportCSV:'Export Metrics CSV', drChartTitle:'Dynamic Range (DR) & MSA Sweep Curve', metricsTableTitle:'Measured Dynamic Performance Summary', thMetric:'Metric', thMeasured:'Measured', thNote:'Definition / Notes',
   },
   ms: {
+    btnMobileAdc: "Jenis ADC",
+    btnMobileParams: "Parameter",
+
     ackTitle: "Penghargaan",
     ackBody: "Penghargaan khas kepada <strong>Dr. Selvakumar Mariappan (PhD)</strong> dan <strong>Dr. Norhamizah Idros (PhD)</strong> atas sumbangan dan bantuan besar mereka dalam <strong>pembangunan teknologi</strong> serta <strong>pengujian cip</strong> di Advanced IC Design Lab, CEDEC, USM.",
 
@@ -313,6 +322,9 @@ const I18N = {
     btnParams: 'Tetapan', btnAddCT: '+ Peringkat CT', btnAddDT: '+ Peringkat DT', btnDelStage: '− Buang', btnAutoSynth: 'Auto-Sintesis', btnRunSim: 'Jalankan Simulasi', tabMetrics:'Metrik Dinamik & Ujian DR', metricsTitle:'Jadual Prestasi Dinamik ADC & Sapuan Julat Dinamik (DR)', metricsSub:'Sapuan amplitud 11 titik (-80 hingga -0.5 dBFS) mengukur DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Jalankan Ujian Sapuan DR', btnExportCSV:'Eksport CSV', drChartTitle:'Lengkung Sapuan Julat Dinamik (DR) & MSA', metricsTableTitle:'Ringkasan Metrik Dinamik', thMetric:'Metrik', thMeasured:'Nilai Diukur', thNote:'Definisi / Nota',
   },
   it: {
+    btnMobileAdc: "Tipo ADC",
+    btnMobileParams: "Parametri",
+
     ackTitle: "Ringraziamenti",
     ackBody: "Un ringraziamento speciale a <strong>Dr. Selvakumar Mariappan (PhD)</strong> e <strong>Dr. Norhamizah Idros (PhD)</strong> per il loro prezioso contributo nello <strong>sviluppo tecnologico</strong> e nel <strong>collaudo dei chip</strong> presso l'Advanced IC Design Lab, CEDEC, USM.",
 
@@ -416,6 +428,9 @@ const I18N = {
     btnParams: 'Parametri', btnAddCT: '+ Stadio CT', btnAddDT: '+ Stadio DT', btnDelStage: '− Rimuovi', btnAutoSynth: 'Auto-Sintesi', btnRunSim: 'Avvia Simulazione', tabMetrics:'Metriche Dinamiche & DR', metricsTitle:'Tabella Prestazioni Dinamiche ADC e Test Dynamic Range (DR)', metricsSub:'Scansione ampiezza a 11 punti (-80 a -0.5 dBFS) per DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD e IAAF.', btnRunDR:'Avvia Test DR', btnExportCSV:'Esporta CSV', drChartTitle:'Curva Dynamic Range (DR) e MSA', metricsTableTitle:'Riepilogo Metriche Dinamiche', thMetric:'Metrica', thMeasured:'Valore Misurato', thNote:'Definizione / Note',
   },
   es: {
+    btnMobileAdc: "Tipo ADC",
+    btnMobileParams: "Parámetros",
+
     ackTitle: "Agradecimientos",
     ackBody: "Agradecimiento especial a <strong>Dr. Selvakumar Mariappan (PhD)</strong> y <strong>Dr. Norhamizah Idros (PhD)</strong> por su valiosa colaboración en el <strong>desarrollo tecnológico</strong> y las <strong>pruebas de chips</strong> en el Advanced IC Design Lab, CEDEC, USM.",
 
@@ -519,6 +534,9 @@ const I18N = {
     btnParams: 'Parámetros', btnAddCT: '+ Etapa CT', btnAddDT: '+ Etapa DT', btnDelStage: '− Quitar', btnAutoSynth: 'Auto-Síntesis', btnRunSim: 'Ejecutar Simulación', tabMetrics:'Métricas Dinámicas y DR', metricsTitle:'Tabla de Rendimiento Dinámico ADC y Prueba Dynamic Range (DR)', metricsSub:'Barrido de amplitud de 11 puntos (-80 a -0.5 dBFS) para DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD e IAAF.', btnRunDR:'Ejecutar Prueba DR', btnExportCSV:'Exportar CSV', drChartTitle:'Curva de Rango Dinámico (DR) y MSA', metricsTableTitle:'Resumen de Métricas Dinámicas', thMetric:'Métrica', thMeasured:'Valor Medido', thNote:'Definición / Notas',
   },
   fr: {
+    btnMobileAdc: "Type ADC",
+    btnMobileParams: "Paramètres",
+
     ackTitle: "Remerciements",
     ackBody: "Remerciements particuliers à <strong>Dr. Selvakumar Mariappan (PhD)</strong> et <strong>Dr. Norhamizah Idros (PhD)</strong> pour leur aide précieuse dans le <strong>développement technologique</strong> et les <strong>tests de puces</strong> au sein de l'Advanced IC Design Lab, CEDEC, USM.",
 
@@ -622,6 +640,9 @@ const I18N = {
     btnParams: 'Paramètres', btnAddCT: '+ Étage CT', btnAddDT: '+ Étage DT', btnDelStage: '− Retirer', btnAutoSynth: 'Auto-Synthèse', btnRunSim: 'Lancer la Simulation', tabMetrics:'Métriques Dynamiques & DR', metricsTitle:'Tableau des Performances Dynamiques & Test Dynamic Range (DR)', metricsSub:'Balayage 11 points (-80 à -0.5 dBFS) mesurant DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Lancer le Test DR', btnExportCSV:'Exporter CSV', drChartTitle:'Courbe Dynamic Range (DR) & MSA', metricsTableTitle:'Synthèse des Métriques Dynamiques', thMetric:'Métrique', thMeasured:'Valeur Mesurée', thNote:'Définition / Notes',
   },
   pt: {
+    btnMobileAdc: "Tipo ADC",
+    btnMobileParams: "Parâmetros",
+
     ackTitle: "Agradecimentos",
     ackBody: "Agradecimento especial a <strong>Dr. Selvakumar Mariappan (PhD)</strong> e <strong>Dr. Norhamizah Idros (PhD)</strong> por sua valiosa contribuição no <strong>desenvolvimento tecnológico</strong> e nos <strong>testes de chips</strong> no Advanced IC Design Lab, CEDEC, USM.",
 
@@ -725,6 +746,9 @@ const I18N = {
     btnParams: 'Parâmetros', btnAddCT: '+ Estágio CT', btnAddDT: '+ Estágio DT', btnDelStage: '− Remover', btnAutoSynth: 'Auto-Síntese', btnRunSim: 'Executar Simulação', tabMetrics:'Métricas Dinâmicas & DR', metricsTitle:'Tabela de Desempenho Dinâmico ADC & Teste Dynamic Range (DR)', metricsSub:'Varredura de 11 pontos (-80 a -0.5 dBFS) medindo DR, Peak SNDR, MSA, SNR, SFDR, THD, NSD & IAAF.', btnRunDR:'Executar Teste DR', btnExportCSV:'Exportar CSV', drChartTitle:'Curva Dynamic Range (DR) & MSA', metricsTableTitle:'Resumo de Métricas Dinâmicas', thMetric:'Métrica', thMeasured:'Valor Medido', thNote:'Definição / Notas',
   },
   ja: {
+    btnMobileAdc: "ADC 切替",
+    btnMobileParams: "パラメータ",
+
     ackTitle: "謝辞 / Acknowledgments",
     ackBody: "Advanced IC Design Lab, CEDEC, USM における<strong>技術開発</strong>および<strong>チップテスト</strong>に多大なご支援をいただいた <strong>Dr. Selvakumar Mariappan (PhD)</strong> および <strong>Dr. Norhamizah Idros (PhD)</strong> に深く感謝いたします。",
 
@@ -828,6 +852,9 @@ const I18N = {
     btnParams: 'パラメータ', btnAddCT: '+ CT 積分器', btnAddDT: '+ DT 積分器', btnDelStage: '− 最終段削除', btnAutoSynth: '最適係数自動計算', btnRunSim: 'シミュレーション実行', tabMetrics:'動的指標 & DR テスト', metricsTitle:'ADC 動的性能指標サマリー & ダイナミックレンジ (DR) スイープ', metricsSub:'11点入力振幅スイープ (-80〜-0.5 dBFS) により DR、Peak SNDR、MSA、SNR、SFDR、THD、NSD、IAAF を実測。', btnRunDR:'DR 振幅スイープ実行', btnExportCSV:'CSV エクスポート', drChartTitle:'ダイナミックレンジ (DR) & MSA 特性曲線', metricsTableTitle:'実測動的性能サマリー表', thMetric:'動的指標', thMeasured:'実測値', thNote:'定義 / 備考',
   },
   ko: {
+    btnMobileAdc: "ADC 유형",
+    btnMobileParams: "파라미터",
+
     ackTitle: "감사의 글 / Acknowledgments",
     ackBody: "Advanced IC Design Lab, CEDEC, USM에서 <strong>기술 개발</strong>과 <strong>칩 테스트</strong>에 큰 도움을 주신 <strong>Dr. Selvakumar Mariappan (PhD)</strong> 및 <strong>Dr. Norhamizah Idros (PhD)</strong> 박사님께 깊이 감사드립니다.",
 

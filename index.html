@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- CSDN / CLASSIC TECH BLOG TOP NAVBAR -->
@@ -78,7 +78,9 @@
       </nav>
 
       <div class="header-actions">
-        <button class="blog-btn mobile-drawer-btn" id="drawerToggleBtn" data-i18n="btnParams">参数</button>
+        <button class="blog-btn mobile-drawer-btn" id="mobileAdcBtn" data-i18n="btnMobileAdc">更换 ADC 类型</button>
+        <button class="blog-btn mobile-drawer-btn" id="mobileParamsBtn" data-i18n="btnMobileParams">相关参数</button>
+        <button class="blog-btn mobile-drawer-btn" id="mobileSimBtn" data-i18n="btnRunSim">运行仿真</button>
         <div class="lang-wrap">
           <select id="langSelect" aria-label="Language">
             <option value="en" selected>English (EN)</option>
@@ -174,7 +176,7 @@
       </div>
 
       <!-- Interactive Parameter Controls Card -->
-      <div class="blog-card">
+      <div class="blog-card" id="paramCard">
         <div class="card-hd" data-i18n="sidebarTitle">环路与架构参数</div>
 
         <div id="sdmControls">
@@ -494,10 +496,10 @@
     </article>
   </div>
 
-  <script src="i18n.js?v=3"></script>
-  <script src="dsp_engine.js?v=3"></script>
-  <script src="nyquist_engine.js?v=3"></script>
-  <script src="diagrams.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="dsp_engine.js?v=5"></script>
+  <script src="nyquist_engine.js?v=5"></script>
+  <script src="diagrams.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
