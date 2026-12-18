@@ -729,6 +729,7 @@
     const osr = meta.group === 'nyquist' ? 1 : Math.max(4, params.osr);
     const bw = params.fs / (2 * osr);
 
+    document.getElementById('nyqBits').value = Math.max(4, Math.min(16, effB));
     document.getElementById('nyqBitsVal').textContent = `${effB}-bit`;
     document.getElementById('nyqBwDisplay').textContent = `BW = ${formatFreq(bw)}`;
     document.getElementById('nyqOsrVal').textContent = `${osr}`;
@@ -847,14 +848,44 @@
     });
   });
 
-  // Non-SDM parameter bindings
-  document.getElementById('nyqBits').addEventListener('input', (e) => { state.nyq.bits = +e.target.value; updateAll(); });
+  // Non-SDM parameter bindings (bidirectional sync with custom architecture structs)
+  document.getElementById('nyqBits').addEventListener('input', (e) => {
+    const N = +e.target.value;
+    state.nyq.bits = N;
+    const type = state.adcType;
+    const st = getStruct(type);
+    if (type === 'pipeline') {
+      const back = N <= 5 ? 2 : (N >= 14 ? 4 : 3);
+      let rem = Math.max(2, N - back);
+      const stages = [];
+      // Fill 2..7 stages with 1.5b, then upgrade front stages to 2.5b/3.5b if rem > 7
+      const nSt = Math.min(7, rem);
+      for (let i = 0; i < nSt; i++) stages.push(1.5);
+      let extra = rem - nSt;
+      for (let i = 0; i < stages.length && extra > 0; i++) {
+        const add = Math.min(2, extra);
+        stages[i] += add;
+        extra -= add;
+      }
+      st.backendBits = back;
+      st.stages = stages;
+    } else if (type === 'twostep') {
+      const ov = st.overlap || 1;
+      const total = N + ov;
+      st.coarseBits = Math.max(3, Math.min(7, Math.floor(total / 2)));
+      st.fineBits = Math.max(3, Math.min(8, total - st.coarseBits));
+    } else if (type === 'nssar') {
+      st.sarBits = N;
+    }
+    updateAll();
+  });
   const readNyqFs = () => {
     const val = Math.max(0.1, +document.getElementById('nyqFsVal').value || 10);
     const unit = +document.getElementById('nyqFsUnit').value || 1e6;
     state.nyq.fs = val * unit;
     updateAll();
   };
+  document.getElementById('nyqFsVal').addEventListener('input', readNyqFs);
   document.getElementById('nyqFsVal').addEventListener('change', readNyqFs);
   document.getElementById('nyqFsUnit').addEventListener('change', readNyqFs);
   document.getElementById('nyqOsr').addEventListener('input', (e) => { state.nyq.osr = Math.pow(2, +e.target.value); updateAll(); });
