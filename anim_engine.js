@@ -6,7 +6,7 @@
  *                Pipeline (multi-stage MDAC + digital delay alignment),
  *                Two-Step (coarse/residue/fine + overlap combiner), Dual-Slope (ramp + counter + 50/60Hz notch)
  */
-const AnimEngine = (() => {
+var AnimEngine = window.AnimEngine = (() => {
   let canvas = null;
   let ctx = null;
   let rafId = null;
