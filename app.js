@@ -7,7 +7,7 @@
  */
 (() => {
   const state = {
-    lang: localStorage.getItem('adc_studio_lang') || 'zh',
+    lang: localStorage.getItem('adc_studio_lang_v2') || 'en',
     theme: localStorage.getItem('adc_studio_theme_v2') || 'light',
     adcType: 'sdm',
     nyq: { bits: 12, fs: 10e6, osr: 1, misPct: 0.25, noiseV: 1.5e-4 },
@@ -927,7 +927,7 @@
 
   document.getElementById('langSelect').addEventListener('change', (e) => {
     state.lang = e.target.value;
-    localStorage.setItem('adc_studio_lang', state.lang);
+    localStorage.setItem('adc_studio_lang_v2', state.lang);
     applyLanguage();
     updateAll();
   });
