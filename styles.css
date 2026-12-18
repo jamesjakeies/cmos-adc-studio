@@ -127,12 +127,18 @@ body {
   border: 1px solid var(--border); border-radius: 5px;
   padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
   white-space: nowrap; transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.blog-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .blog-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+  .blog-btn.primary:hover { background: var(--blue-hover); color: #fff; }
+  .blog-btn.danger:hover { background: rgba(220, 38, 38, 0.1); border-color: var(--red); }
+}
+.blog-btn:active { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
 .blog-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.blog-btn.primary:hover { background: var(--blue-hover); color: #fff; }
+.blog-btn.primary:active { background: var(--blue-hover); color: #fff; }
 .blog-btn.danger { color: var(--red); border-color: rgba(220, 38, 38, 0.35); }
-.blog-btn.danger:hover { background: rgba(220, 38, 38, 0.1); border-color: var(--red); }
+.blog-btn.danger:active { background: rgba(220, 38, 38, 0.1); border-color: var(--red); }
 .mobile-drawer-btn { display: none; }
 
 /* ==================== CLASSIC CSDN 2-COLUMN CONTAINER ==================== */
