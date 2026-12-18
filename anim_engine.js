@@ -217,9 +217,9 @@ var AnimEngine = window.AnimEngine = (() => {
     ctx.beginPath(); ctx.moveTo(24, 108); ctx.lineTo(472, 108); ctx.stroke();
     drawWave(24, 62, 448, 92, sdmBuf.u, '#1d4ed8', -1.2, 1.2, false, 2.2);
     drawWave(24, 62, 448, 92, sdmBuf.x1, '#d97706', -1.6, 1.6, !hasCT, 1.5);
-    ctx.font = '600 10.5px JetBrains Mono, monospace';
-    ctx.fillStyle = '#1d4ed8'; ctx.fillText('— Vin U(t)', 310, 52);
-    ctx.fillStyle = '#d97706'; ctx.fillText(`— Int1 X1 (${hasCT ? 'CT Ramp' : 'DT Step'})`, 382, 52);
+    ctx.font = '600 10px JetBrains Mono, monospace';
+    ctx.fillStyle = '#1d4ed8'; ctx.fillText('— Vin U(t)', 26, 68);
+    ctx.fillStyle = '#d97706'; ctx.fillText(`— Int1 X1 (${hasCT ? 'CT Ramp' : 'DT Step'})`, 104, 68);
 
     // Panel 2 (Bottom-Left): Quantizer Bitstream Y[n] + Live DWA Pointer
     drawPanel(14, 176, 468, 170,
@@ -311,9 +311,9 @@ var AnimEngine = window.AnimEngine = (() => {
     }
     drawWave(528, 212, 428, 112, sdmBuf.u, 'rgba(29, 78, 216, 0.35)', -1.2, 1.2, false, 2);
     drawWave(528, 212, 428, 112, sdmBuf.decimOut, '#059669', -1.2, 1.2, true, 2.4);
-    ctx.font = '600 10.5px JetBrains Mono, monospace';
-    ctx.fillStyle = 'rgba(29, 78, 216, 0.7)'; ctx.fillText('— Ideal Vin', 748, 196);
-    ctx.fillStyle = '#059669'; ctx.fillText('— Dout[k] (Filtered)', 836, 196);
+    ctx.font = '600 10px JetBrains Mono, monospace';
+    ctx.fillStyle = 'rgba(29, 78, 216, 0.75)'; ctx.fillText('— Ideal Vin', 532, 212);
+    ctx.fillStyle = '#059669'; ctx.fillText('— Dout[k] (Filtered)', 622, 212);
   }
 
   // ==================== 2. SAR ADC ANIMATION ====================
@@ -499,12 +499,12 @@ var AnimEngine = window.AnimEngine = (() => {
     const outId = Math.max(0, clk - nSt);
     const outCol = colors[outId % colors.length];
     ctx.fillStyle = outCol;
-    ctx.beginPath(); ctx.roundRect(180, 290, 600, 34, 8); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '700 12px JetBrains Mono, monospace';
+    ctx.beginPath(); ctx.roundRect(90, 290, 800, 34, 8); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 11.5px JetBrains Mono, monospace';
     ctx.textAlign = 'center';
     ctx.fillText(
-      `Aligned Digital Output Sample S#${outId} → ${MultiADCEngine.getEffectiveBits('pipeline', { ...cfg.nyq, struct: st })}-bit Calibrated Code (${st.digCorr ? 'Overlap Redundancy Corrected' : 'Raw'})`,
-      480, 311
+      `Aligned Digital Output S#${outId} → ${MultiADCEngine.getEffectiveBits('pipeline', { ...cfg.nyq, struct: st })}-bit Calibrated Code (${st.digCorr ? 'Redundancy Corrected' : 'Raw'})`,
+      490, 311
     );
     ctx.textAlign = 'left';
   }
